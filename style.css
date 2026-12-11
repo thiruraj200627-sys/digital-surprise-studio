@@ -7,28 +7,31 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'DM Sans', sans-serif;
     background: #fff8fc;
     color: #30233d;
-    min-height: 100vh;
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 8%;
+    padding: 22px 8%;
 }
 
 .logo {
     font-family: 'Playfair Display', serif;
-    font-size: 25px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: bold;
     color: #9b4d96;
 }
 
-.nav-link {
+.navbar a {
     text-decoration: none;
     color: #6c5870;
     font-weight: 600;
@@ -45,13 +48,23 @@ body {
     background: linear-gradient(135deg, #fff0f7, #f4edff);
 }
 
+.hero-icon {
+    font-size: 65px;
+    margin-bottom: 25px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
 .tag {
     background: white;
     color: #a34c94;
     padding: 10px 20px;
     border-radius: 30px;
-    font-size: 13px;
     margin-bottom: 25px;
+    font-size: 13px;
 }
 
 .hero h1 {
@@ -74,74 +87,41 @@ body {
     margin-bottom: 32px;
 }
 
-.main-button {
+button {
     background: linear-gradient(135deg, #bd66a8, #8863c9);
     color: white;
     border: none;
-    border-radius: 40px;
-    padding: 16px 32px;
-    font-size: 16px;
+    border-radius: 30px;
+    padding: 14px 27px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     transition: 0.3s;
+    margin: 7px;
 }
 
-.main-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px #bd66a855;
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #bd66a855;
 }
-
-.hero-icon {
-    font-size: 65px;
-    margin-bottom: 25px;
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #9b879f;
-    font-size: 13px;
-}
-
-@media (max-width: 600px) {
-    .navbar {
-        padding: 20px;
-    }
-
-    .hero {
-        min-height: 75vh;
-    }
-}
-
-/* SURPRISE SELECTION SECTION */
 
 .surprise-section {
-    padding: 90px 8%;
+    padding: 85px 8%;
     text-align: center;
-    background: #fffafd;
 }
 
-.surprise-section h2 {
+.surprise-section h2,
+.birthday-section h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 42px;
+    font-size: 38px;
     color: #57365f;
     margin-bottom: 12px;
 }
 
-.surprise-section > p {
+.surprise-section > p,
+.birthday-section > p {
     color: #88758e;
-    margin-bottom: 45px;
-    font-size: 16px;
+    margin-bottom: 40px;
 }
 
 .surprise-cards {
@@ -162,8 +142,7 @@ footer {
 }
 
 .surprise-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px #9c6a9b25;
+    transform: translateY(-7px);
 }
 
 .card-icon {
@@ -173,7 +152,7 @@ footer {
 
 .surprise-card h3 {
     font-family: 'Playfair Display', serif;
-    font-size: 23px;
+    font-size: 22px;
     color: #57365f;
     margin-bottom: 12px;
 }
@@ -182,50 +161,12 @@ footer {
     color: #88758e;
     font-size: 14px;
     line-height: 1.6;
-    margin-bottom: 22px;
 }
-
-.surprise-card button {
-    background: #a75b9f;
-    color: white;
-    border: none;
-    border-radius: 30px;
-    padding: 12px 25px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.surprise-card button:hover {
-    background: #80477f;
-}
-
-@media (max-width: 750px) {
-    .surprise-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .surprise-section h2 {
-        font-size: 32px;
-    }
-}
-/* BIRTHDAY SURPRISE */
 
 .birthday-section {
     padding: 80px 20px;
     text-align: center;
     background: #fff0f7;
-}
-
-.birthday-section h2 {
-    font-family: 'Playfair Display', serif;
-    color: #80477f;
-    font-size: 36px;
-    margin-bottom: 15px;
-}
-
-.birthday-section p {
-    color: #88758e;
-    margin-bottom: 25px;
 }
 
 .birthday-section input,
@@ -238,6 +179,7 @@ footer {
     border: 1px solid #e8cce4;
     border-radius: 12px;
     font-family: 'DM Sans', sans-serif;
+    background: white;
 }
 
 .birthday-section textarea {
@@ -245,28 +187,28 @@ footer {
     resize: vertical;
 }
 
-.birthday-section button {
-    background: #a75b9f;
-    color: white;
-    border: none;
-    padding: 15px 30px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-weight: bold;
+.birthday-section label {
+    display: block;
+    margin-top: 20px;
+    color: #80477f;
+    font-weight: 600;
 }
 
 .birthday-card {
     max-width: 500px;
     margin: 35px auto;
-    padding: 40px 25px;
+    padding: 35px 25px;
     background: linear-gradient(135deg, #fff0f7, #f4edff);
     border-radius: 25px;
     box-shadow: 0 10px 35px #9c6a9b30;
     border: 2px solid #f5d5ed;
+    overflow-wrap: anywhere;
 }
 
 .birthday-card h2 {
+    font-family: 'Playfair Display', serif;
     font-size: 30px;
+    margin: 18px 0;
 }
 
 .birthday-card p {
@@ -277,8 +219,9 @@ footer {
 
 .birthday-emoji {
     font-size: 35px;
-    margin: 20px;
+    margin: 15px;
 }
+
 .birthday-photo {
     display: block;
     width: 180px;
@@ -287,5 +230,35 @@ footer {
     border-radius: 50%;
     margin: 25px auto;
     border: 5px solid #f5d5ed;
-    box-shadow: 0 5px 20px #bd66a855;
+}
+
+#actions {
+    max-width: 500px;
+    margin: auto;
+}
+
+#shareLink {
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9b879f;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .surprise-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .surprise-section h2,
+    .birthday-section h2 {
+        font-size: 32px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
 }
