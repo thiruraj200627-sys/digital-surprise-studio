@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Surprise Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Surprise Studio ♡</div>
+        <a href="#home">Home</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-icon">🎁</div>
+        <div class="tag">✨ Make Every Moment Special</div>
+
+        <h1>Turn Your Feelings Into
+            <span>Beautiful Surprises.</span>
+        </h1>
+
+        <p>Create unforgettable digital surprises for the people who make your life special.</p>
+
+        <button class="main-button"
+            onclick="document.getElementById('surprises').scrollIntoView({behavior:'smooth'})">
+            Create Your Surprise →
+        </button>
+    </section>
+
+    <section class="surprise-section" id="surprises">
+        <h2>Choose Your Surprise</h2>
+        <p>Make someone smile with something special.</p>
+
+        <div class="surprise-cards">
+
+            <div class="surprise-card birthday">
+                <div class="card-icon">🎂</div>
+                <h3>Birthday Surprise</h3>
+                <p>Make their birthday unforgettable.</p>
+                <button onclick="openSurprise('Birthday')">Explore</button>
+            </div>
+
+            <div class="surprise-card love">
+                <div class="card-icon">❤️</div>
+                <h3>Love Surprise</h3>
+                <p>Express your feelings beautifully.</p>
+                <button onclick="openSurprise('Love')">Explore</button>
+            </div>
+
+            <div class="surprise-card friendship">
+                <div class="card-icon">🫂</div>
+                <h3>Best Friend Surprise</h3>
+                <p>Celebrate your special friendship.</p>
+                <button onclick="openSurprise('Friendship')">Explore</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="creator-section" id="creator">
+        <h2 id="creatorTitle">Create Your Surprise 🎁</h2>
+        <p id="creatorDescription">Make something special for someone.</p>
+
+        <div id="surpriseForm">
+            <input type="text" id="personName" placeholder="Enter their name">
+
+            <textarea id="surpriseMessage"
+                placeholder="Write your personal message"></textarea>
+
+            <label for="surprisePhoto">Choose a photo 📸</label>
+            <input type="file" id="surprisePhoto" accept="image/*">
+
+            <button onclick="createSurprise()">Create Surprise ❤️</button>
+        </div>
+
+        <div id="surpriseResult"></div>
+
+        <div id="actions" style="display:none;">
+            <button onclick="downloadSurprise()">Download Card 📥</button>
+            <button onclick="generateShareLink()">Generate Surprise Link 🔗</button>
+
+            <input type="text" id="shareLink"
+                placeholder="Your surprise link appears here" readonly>
+
+            <button onclick="copyShareLink()">Copy Link 📋</button>
+        </div>
+    </section>
+
+    <footer>Made with ♡ by Digital Surprise Studio</footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
